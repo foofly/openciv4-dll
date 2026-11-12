@@ -1,4 +1,4 @@
-#include "CvGameCoreDll.h"
+#include "CvGameCoreDLL.h" // openciv4: case-sensitive include path
 #include "FDialogTemplate.h"
 #include "CvGameCoreDLLUndefNew.h"
 

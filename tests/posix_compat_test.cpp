@@ -16,8 +16,21 @@ static std::wstring fmt(const wchar_t* f, ...)
 	return buf;
 }
 
+static void checkNarrowRetry(const char* format, ...)
+{
+	va_list args;
+	va_start(args, format);
+	char small[4], buffer[64];
+	assert(_vsnprintf(small, sizeof small, format, args) == -1);
+	assert(_vsnprintf(buffer, sizeof buffer, format, args) == 10);
+	assert(std::string(buffer) == "Rome:42:ok");
+	assert(_vsnprintf(buffer, sizeof buffer, format, args) == 10);
+	va_end(args);
+}
+
 int main()
 {
+	checkNarrowRetry("%s:%d:%s", "Rome", 42, "ok");
 	// %s and %c are wide in a wide format, Microsoft's rule; %S is narrow.
 	assert(fmt(L"%s", L"Rome") == L"Rome");
 	assert(fmt(L"[%-6s]", L"ab") == L"[ab    ]");

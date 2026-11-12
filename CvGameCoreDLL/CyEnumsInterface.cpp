@@ -1,7 +1,7 @@
 #include "CvGameCoreDLL.h"
 #include"CvEnums.h"
 
-#include "CvGameCoreDLLUnDefNew.h"
+#include "CvGameCoreDLLUndefNew.h" // openciv4: case-sensitive include path
 # include <boost/python/enum.hpp>
 #include "CvGameCoreDLLDefNew.h"
 

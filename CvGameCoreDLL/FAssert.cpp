@@ -1,4 +1,4 @@
-#include "CvGameCoreDll.h"
+#include "CvGameCoreDLL.h" // openciv4: case-sensitive include path
 
 #if defined(FASSERT_ENABLE) && defined(WIN32)
 

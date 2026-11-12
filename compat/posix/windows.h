@@ -125,7 +125,16 @@ struct POINT
 #define _strnicmp strncasecmp
 #define wcsicmp wcscasecmp
 #define _wcsicmp wcscasecmp
-#define _vsnprintf vsnprintf
+inline int _vsnprintf(char* out, size_t count, const char* format, va_list args)
+{
+	// Microsoft's va_list is passed by value. SysV x86-64's is an array and
+	// vsnprintf consumes it; the SDK retries with the same list after truncation.
+	va_list copy;
+	va_copy(copy, args);
+	const int result = vsnprintf(out, count, format, copy);
+	va_end(copy);
+	return result >= 0 && size_t(result) < count ? result : -1;
+}
 #define _snprintf snprintf
 #define _strdup strdup
 
