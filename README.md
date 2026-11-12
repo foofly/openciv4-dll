@@ -194,13 +194,12 @@ format, including saves made by the original game. Differences that matter to mo
 
 ## License
 
-**This repository contains copyrighted Firaxis SDK source.** It is not entirely
-MIT-licensed or copyright-free. The engine fork's
+This fork intentionally retains Firaxis SDK source under the SDK's separate terms.
+The MIT license applies to the compatibility layer and other files as described below.
+The engine fork's
 [distribution audit](https://github.com/foofly/openciv4/blob/linux-port/docs/distribution-audit.md)
-found no commercial game media, installers or saves in the published history, but
-did not verify permission to rehost the SDK source. `LICENSE` refers to SDK terms
-without including their full text. The applicable redistribution terms remain an
-open item; public availability upstream alone does not establish permission.
+found no commercial game media, installers or saves in the published history.
+Its game-file exclusion checks allow the SDK source and preserve its licensing notices.
 
 `CvGameCoreDLL/` is Firaxis' SDK source and remains under the SDK's terms (see the game's SDK
 documentation); a mod built from it is under the same terms plus the mod's own. `compat/`, the
