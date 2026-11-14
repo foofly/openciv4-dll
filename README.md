@@ -24,6 +24,12 @@ The Linux compatibility changes were introduced in
 `03b745c`. They address case-sensitive filesystems and C variadic formatting on Linux
 x86-64. The inherited game rules, AI, Python bindings and save serialization are unchanged.
 
+The playable branch also includes upstream `7eb1d6b`: array-deletion fixes, a guard
+against uninitialized terrain, safe repeated formatting in `CvString`, defaulted Python
+binding overloads, additional POSIX APIs and compiler settings for signed characters and
+mod loop scope. The fork retains its include annotations, formatting wrapper and map-log
+fix below. PitBoss uses this same native core; no PitBoss-specific game rules are added.
+
 ### SDK include paths
 
 These includes now match their actual filenames. The two Windows backslash include paths
@@ -65,7 +71,7 @@ is still unsupported by the engine, including Windows `.dll` files from installe
 The core was built with the engine on Fedora 44, x86-64, Clang 22.1.8 and a private shared
 Python 2.7.18, using Beyond the Sword 3.19 assets:
 
-* All **11 engine CTest cases** pass, including this repository's POSIX formatting test.
+* All **16 engine CTest cases** pass, including this repository's POSIX formatting test.
 * **100-turn Fractal/Standard/seed-7** runs repeat exactly. Loading the turn-50 save
   reproduces every checksum through turn 100; the final checksum is `D7D43800`.
 * **Next War**, which uses the vanilla core, runs, saves and reloads in the Linux engine.
